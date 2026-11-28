@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @export var speed = 30
 
+func _ready() -> void:
+	$AnimatedSprite2D.flip_h = true
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Left"):

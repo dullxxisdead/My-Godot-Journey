@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f3u254m1huj3"
-path="res://.godot/imported/Custom _ Edited - Five Nights at Freddy's Customs - Five Nights at Freddy's 1 - FNAF 1 Characters.png-39dfafc4607decc4ee9f589d777b2336.ctex"
+uid="uid://cra4cndsfgc03"
+path="res://.godot/imported/andryusha.png-679ca67ffe41c8ccccdb11d1bd905103.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Custom _ Edited - Five Nights at Freddy's Customs - Five Nights at Freddy's 1 - FNAF 1 Characters.png"
-dest_files=["res://.godot/imported/Custom _ Edited - Five Nights at Freddy's Customs - Five Nights at Freddy's 1 - FNAF 1 Characters.png-39dfafc4607decc4ee9f589d777b2336.ctex"]
+source_file="res://Sprites/andryusha.png"
+dest_files=["res://.godot/imported/andryusha.png-679ca67ffe41c8ccccdb11d1bd905103.ctex"]
 
 [params]
 
