@@ -26,14 +26,15 @@ region_enabled = true
 region_rect = Rect2(320, 240, 320, 240)
 
 [node name="Player" parent="." unique_id=2027319904 instance=ExtResource("1_wbu0k")]
-position = Vector2(29, 160)
+position = Vector2(28, 162)
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("3_euetp")]
 
 [node name="Transition" parent="." unique_id=549060477 instance=ExtResource("2_tpvgd")]
-position = Vector2(313, 173)
-rotation = -0.24958208
+position = Vector2(249, 104)
+rotation = -1.5707964
 scene_number = "res://Scene3.tscn"
+spawn_pos = Vector2(240, 200)
 
 [node name="Transition2" parent="." unique_id=870467028 instance=ExtResource("2_tpvgd")]
 position = Vector2(7.0000014, 173)
@@ -66,3 +67,15 @@ position = Vector2(5.000004, 221)
 rotation = 1.7627826
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_o3qvt")
+
+[node name="Rod" type="Sprite2D" parent="." unique_id=1896367842]
+position = Vector2(160, 120)
+texture = ExtResource("1_euetp")
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 240)
+
+[node name="Dim" type="Sprite2D" parent="." unique_id=1819363373]
+position = Vector2(160, 120)
+texture = ExtResource("1_euetp")
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 240)

@@ -1,3 +1,3 @@
 extends Node
 
-var spawn_pos_memory = Vector2(0, 0)
+var spawn_pos_memory = Vector2(27, 167)

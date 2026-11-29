@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 func _ready() -> void:
 	$AnimatedSprite2D.flip_h = true
+	global_position = game_state.spawn_pos_memory
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Left"):

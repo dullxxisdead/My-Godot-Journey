@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c5dg54iddsl3n"]
+
+[ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_761ha"]
+[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://player.tscn" id="2_y377s"]
+[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://walls.tscn" id="3_31oqd"]
+[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://transition.tscn" id="4_adqqd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1n10"]
+size = Vector2(257, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tixgx"]
+size = Vector2(46.186073, 2.398571)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ye0oc"]
+size = Vector2(46.186073, 2.398571)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7bqo"]
+size = Vector2(46.186073, 2.398571)
+
+[node name="Node2D" type="Node2D" unique_id=1969450597]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2129809473]
+position = Vector2(160, 120)
+texture = ExtResource("1_761ha")
+region_enabled = true
+region_rect = Rect2(640, 240, 320, 240)
+
+[node name="Player" parent="." unique_id=2027319904 instance=ExtResource("2_y377s")]
+position = Vector2(240, 200)
+
+[node name="Walls" parent="." unique_id=341506962 instance=ExtResource("3_31oqd")]
+
+[node name="Transition" parent="." unique_id=549060477 instance=ExtResource("4_adqqd")]
+position = Vector2(312, 175)
+rotation = -0.24958208
+scene_number = "res://Scene4.tscn"
+
+[node name="Transition2" parent="." unique_id=1556495431 instance=ExtResource("4_adqqd")]
+position = Vector2(241, 239)
+rotation = 1.5707964
+spawn_pos = Vector2(250, 96)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1832592130]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=98044252]
+position = Vector2(160.5, 56.5)
+shape = SubResource("RectangleShape2D_t1n10")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1729855465]
+position = Vector2(28, 130)
+rotation = 1.7627826
+shape = SubResource("RectangleShape2D_tixgx")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1807081121]
+position = Vector2(292, 129.99998)
+rotation = 1.3962634
+shape = SubResource("RectangleShape2D_ye0oc")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=557953508]
+position = Vector2(316, 226.00003)
+rotation = 1.3264502
+shape = SubResource("RectangleShape2D_w7bqo")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=830975490]
+position = Vector2(5.000004, 221)
+rotation = 1.7627826
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_tixgx")
+
+[node name="Dim" type="Sprite2D" parent="." unique_id=1951911032]
+position = Vector2(160, 120)
+texture = ExtResource("1_761ha")
+region_enabled = true
+region_rect = Rect2(640, 0, 320, 240)
+
+[node name="Rod" type="Sprite2D" parent="." unique_id=1392155884]
+position = Vector2(160, 120)
+texture = ExtResource("1_761ha")
+region_enabled = true
+region_rect = Rect2(320, 0, 320, 240)
+
+[node name="DoorRoom2" type="Sprite2D" parent="." unique_id=147434819]
+position = Vector2(241, 199)
+texture = ExtResource("1_761ha")
+region_enabled = true
+region_rect = Rect2(963, 85, 51, 78)

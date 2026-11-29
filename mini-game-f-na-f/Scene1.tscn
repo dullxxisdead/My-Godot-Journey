@@ -29,14 +29,15 @@ region_enabled = true
 region_rect = Rect2(0, 240, 320, 240)
 
 [node name="Player" parent="." unique_id=2027319904 instance=ExtResource("1_x3g6e")]
-position = Vector2(30, 160)
+position = Vector2(27, 167)
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("2_30lbi")]
 
 [node name="Transition" parent="." unique_id=549060477 instance=ExtResource("3_acvur")]
-position = Vector2(321.99997, 162.99998)
+position = Vector2(322, 163)
 rotation = -0.24958208
 scale = Vector2(2, 2)
+spawn_pos = Vector2(27, 167)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1366170892]
 position = Vector2(4, 6)
@@ -68,14 +69,12 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_5xdti")
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=211161567]
-visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_acvur")
 region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1292746891]
-visible = false
+[node name="Dim" type="Sprite2D" parent="." unique_id=1292746891]
 position = Vector2(160, 120)
 texture = ExtResource("1_acvur")
 region_enabled = true
