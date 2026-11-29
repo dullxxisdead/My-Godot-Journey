@@ -6,6 +6,9 @@ func _ready() -> void:
 	$AnimatedSprite2D.flip_h = true
 	global_position = game_state.spawn_pos_memory
 
+func _process(delta: float) -> void:
+	footsteps_on_walking()
+
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Left"):
 		velocity.x = -speed
@@ -33,3 +36,10 @@ func _physics_process(delta: float) -> void:
 	
 	velocity = velocity.normalized() * speed
 	move_and_slide()
+
+func footsteps_on_walking():
+	if $Footsteps.playing == true:
+			return
+	elif not velocity.x == 0 or not velocity.y == 0:
+		$Footsteps.play()
+	

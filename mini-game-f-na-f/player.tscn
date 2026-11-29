@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://hhgcxo3d2wa8" path="res://character_body_2d.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://cra4cndsfgc03" path="res://Sprites/andryusha.png" id="2_onrkg"]
+[ext_resource type="AudioStream" uid="uid://d05hcw4xreyft" path="res://Sounds/footsteps_1.wav" id="3_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://dy4cfcemrlvxj" path="res://Sounds/footsteps_2.wav" id="4_dw050"]
+[ext_resource type="AudioStream" uid="uid://d20nsd3oi1fur" path="res://Sounds/footsteps_3.wav" id="5_b26j0"]
+[ext_resource type="AudioStream" uid="uid://3v2l4n0onc0r" path="res://Sounds/footsteps_4.wav" id="6_n7ghd"]
+[ext_resource type="AudioStream" uid="uid://cp0mcghv320t8" path="res://Sounds/footsteps_5.wav" id="7_nvl01"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_onrkg")
@@ -40,9 +45,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67rvi"]
 size = Vector2(23, 8.5)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i3pqv"]
+streams_count = 5
+stream_0/stream = ExtResource("3_1jxqw")
+stream_1/stream = ExtResource("4_dw050")
+stream_2/stream = ExtResource("5_b26j0")
+stream_3/stream = ExtResource("6_n7ghd")
+stream_4/stream = ExtResource("7_nvl01")
+
 [node name="Player" type="CharacterBody2D" unique_id=2027319904]
 script = ExtResource("1_onrkg")
-speed = 80
+speed = 40
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=694063017]
 sprite_frames = SubResource("SpriteFrames_67rvi")
@@ -52,3 +65,7 @@ frame_progress = 0.90826184
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=977445140]
 position = Vector2(-0.5, 23.25)
 shape = SubResource("RectangleShape2D_67rvi")
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=2033266109]
+stream = SubResource("AudioStreamRandomizer_i3pqv")
+volume_db = -10.0
