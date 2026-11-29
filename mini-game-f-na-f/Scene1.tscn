@@ -29,7 +29,7 @@ region_enabled = true
 region_rect = Rect2(0, 240, 320, 240)
 
 [node name="Player" parent="." unique_id=2027319904 instance=ExtResource("1_x3g6e")]
-position = Vector2(28, 163)
+position = Vector2(30, 160)
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("2_30lbi")]
 
