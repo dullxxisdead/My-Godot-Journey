@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://dddajwouufdgx"]
 
-[ext_resource type="Script" uid="uid://hhgcxo3d2wa8" path="res://character_body_2d.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://cra4cndsfgc03" path="res://Sprites/andryusha.png" id="2_onrkg"]
-[ext_resource type="AudioStream" uid="uid://d05hcw4xreyft" path="res://Sounds/footsteps_1.wav" id="3_1jxqw"]
-[ext_resource type="AudioStream" uid="uid://dy4cfcemrlvxj" path="res://Sounds/footsteps_2.wav" id="4_dw050"]
-[ext_resource type="AudioStream" uid="uid://d20nsd3oi1fur" path="res://Sounds/footsteps_3.wav" id="5_b26j0"]
-[ext_resource type="AudioStream" uid="uid://3v2l4n0onc0r" path="res://Sounds/footsteps_4.wav" id="6_n7ghd"]
-[ext_resource type="AudioStream" uid="uid://cp0mcghv320t8" path="res://Sounds/footsteps_5.wav" id="7_nvl01"]
+[ext_resource type="Script" uid="uid://hhgcxo3d2wa8" path="res://Scripts/character_body_2d.gd" id="1_3smsa"]
+[ext_resource type="Texture2D" uid="uid://cra4cndsfgc03" path="res://Sprites/andryusha.png" id="2_8erm5"]
+[ext_resource type="AudioStream" uid="uid://d05hcw4xreyft" path="res://Sounds/footsteps_1.wav" id="3_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://dy4cfcemrlvxj" path="res://Sounds/footsteps_2.wav" id="4_tx1dd"]
+[ext_resource type="AudioStream" uid="uid://d20nsd3oi1fur" path="res://Sounds/footsteps_3.wav" id="5_gymyn"]
+[ext_resource type="AudioStream" uid="uid://3v2l4n0onc0r" path="res://Sounds/footsteps_4.wav" id="6_pu2lt"]
+[ext_resource type="AudioStream" uid="uid://cp0mcghv320t8" path="res://Sounds/footsteps_5.wav" id="7_ukyrk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_8erm5")
 region = Rect2(0, 0, 30, 55)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_8erm5")
 region = Rect2(30, 0, 30, 55)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
-atlas = ExtResource("2_onrkg")
+atlas = ExtResource("2_8erm5")
 region = Rect2(60, 0, 30, 55)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_67rvi"]
@@ -47,14 +47,14 @@ size = Vector2(23, 8.5)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i3pqv"]
 streams_count = 5
-stream_0/stream = ExtResource("3_1jxqw")
-stream_1/stream = ExtResource("4_dw050")
-stream_2/stream = ExtResource("5_b26j0")
-stream_3/stream = ExtResource("6_n7ghd")
-stream_4/stream = ExtResource("7_nvl01")
+stream_0/stream = ExtResource("3_f1ek2")
+stream_1/stream = ExtResource("4_tx1dd")
+stream_2/stream = ExtResource("5_gymyn")
+stream_3/stream = ExtResource("6_pu2lt")
+stream_4/stream = ExtResource("7_ukyrk")
 
 [node name="Player" type="CharacterBody2D" unique_id=2027319904]
-script = ExtResource("1_onrkg")
+script = ExtResource("1_3smsa")
 speed = 40
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=694063017]

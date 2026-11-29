@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c5dg54iddsl3n"]
 
 [ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_761ha"]
-[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://player.tscn" id="2_y377s"]
-[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://walls.tscn" id="3_31oqd"]
-[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://transition.tscn" id="4_adqqd"]
+[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://Scenes/player.tscn" id="2_y377s"]
+[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="3_31oqd"]
+[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="4_adqqd"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="5_31oqd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1n10"]
@@ -75,6 +75,7 @@ region_enabled = true
 region_rect = Rect2(963, 85, 51, 78)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1951911032]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_761ha")
 region_enabled = true

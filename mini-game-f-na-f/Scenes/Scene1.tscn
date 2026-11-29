@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://kooh6apk6y36"]
 
 [ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_acvur"]
-[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://player.tscn" id="1_x3g6e"]
-[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://walls.tscn" id="2_30lbi"]
-[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://transition.tscn" id="3_acvur"]
+[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://Scenes/player.tscn" id="1_x3g6e"]
+[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="2_30lbi"]
+[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="3_acvur"]
+[ext_resource type="Script" uid="uid://drtq1trk0y8mg" path="res://Scripts/water_drip.gd" id="4_hdne0"]
 [ext_resource type="AudioStream" uid="uid://5hvet8kkc741" path="res://Sounds/rain_ambient.wav" id="5_ombsg"]
+[ext_resource type="Texture2D" uid="uid://dh54udssplogn" path="res://Sprites/WaterDrip.png" id="5_weq3x"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="6_j8b0s"]
-[ext_resource type="PackedScene" uid="uid://dkht70p5f1o32" path="res://water_drip.tscn" id="7_5xdti"]
+[ext_resource type="PackedScene" uid="uid://dkht70p5f1o32" path="res://Scenes/water_drip.tscn" id="7_5xdti"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
 size = Vector2(257, 109)
@@ -35,7 +37,7 @@ region_enabled = true
 region_rect = Rect2(0, 240, 320, 240)
 
 [node name="Player" parent="." unique_id=2027319904 instance=ExtResource("1_x3g6e")]
-position = Vector2(27, 167)
+position = Vector2(27, 192)
 
 [node name="ALLWaterDrips" type="Node2D" parent="." unique_id=1559725739]
 
@@ -53,6 +55,30 @@ position = Vector2(225, 2)
 
 [node name="WaterDrip5" parent="ALLWaterDrips" unique_id=300149977 instance=ExtResource("7_5xdti")]
 position = Vector2(232, 2)
+
+[node name="YSort" type="Node2D" parent="." unique_id=202987612]
+y_sort_enabled = true
+position = Vector2(144, 3)
+
+[node name="WaterDrip6" type="Node2D" parent="YSort" unique_id=229570455]
+position = Vector2(-60, 213)
+script = ExtResource("4_hdne0")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="YSort/WaterDrip6" unique_id=495812771]
+position = Vector2(8, -319)
+emitting = false
+amount = 1
+texture = ExtResource("5_weq3x")
+lifetime = 0.8
+one_shot = true
+speed_scale = 0.5
+fixed_fps = 60
+spread = 0.0
+
+[node name="Timer" type="Timer" parent="YSort/WaterDrip6" unique_id=1360803903]
+wait_time = 2.0
+one_shot = true
+autostart = true
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("2_30lbi")]
 
@@ -103,6 +129,7 @@ region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1292746891]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_acvur")
 region_enabled = true
@@ -117,3 +144,5 @@ autoplay = true
 stream = ExtResource("6_j8b0s")
 volume_db = -8.0
 autoplay = true
+
+[connection signal="timeout" from="YSort/WaterDrip6/Timer" to="YSort/WaterDrip6" method="_on_timer_timeout"]

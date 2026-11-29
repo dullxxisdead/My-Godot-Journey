@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var scene_number = "res://Scene2.tscn"
+@export var scene_number = "res://Scenes/Scene2.tscn"
 
 @export var spawn_pos = Vector2(293, 163)
 

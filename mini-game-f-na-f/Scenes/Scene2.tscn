@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bh8yootglb07i"]
 
 [ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_euetp"]
-[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://player.tscn" id="1_wbu0k"]
-[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://transition.tscn" id="2_tpvgd"]
-[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://walls.tscn" id="3_euetp"]
+[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://Scenes/player.tscn" id="1_wbu0k"]
+[ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="2_tpvgd"]
+[ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="3_euetp"]
 [ext_resource type="AudioStream" uid="uid://5hvet8kkc741" path="res://Sounds/rain_ambient.wav" id="5_o3qvt"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="7_spcj7"]
 
@@ -14,7 +14,7 @@ size = Vector2(257, 109)
 size = Vector2(46.186073, 2.398571)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_euetp"]
-size = Vector2(46.186073, 2.398571)
+size = Vector2(100.94754, 2.398571)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spcj7"]
 size = Vector2(42.081932, 20.93546)
@@ -48,13 +48,13 @@ position = Vector2(28, 162)
 [node name="Transition" parent="." unique_id=549060477 instance=ExtResource("2_tpvgd")]
 position = Vector2(249, 104)
 rotation = -1.5707964
-scene_number = "res://Scene3.tscn"
+scene_number = "res://Scenes/Scene3.tscn"
 spawn_pos = Vector2(240, 200)
 
 [node name="Transition2" parent="." unique_id=870467028 instance=ExtResource("2_tpvgd")]
 position = Vector2(7.0000014, 173)
 rotation = 0.2617994
-scene_number = "res://Scene1.tscn"
+scene_number = "res://Scenes/Scene1.tscn"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=768509546]
 
@@ -68,8 +68,9 @@ rotation = 1.7627826
 shape = SubResource("RectangleShape2D_o3qvt")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1726033820]
-position = Vector2(292, 129.99998)
-rotation = 1.3962634
+position = Vector2(299, 158)
+rotation = 1.3351768
+scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_euetp")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=760826440]
@@ -98,6 +99,7 @@ region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1819363373]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_euetp")
 region_enabled = true
