@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://player.tscn" id="2_y377s"]
 [ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://walls.tscn" id="3_31oqd"]
 [ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://transition.tscn" id="4_adqqd"]
+[ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="5_31oqd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1n10"]
 size = Vector2(257, 109)
@@ -84,3 +85,8 @@ position = Vector2(160, 120)
 texture = ExtResource("1_761ha")
 region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
+
+[node name="MainAmbience" type="AudioStreamPlayer" parent="." unique_id=1643651474]
+stream = ExtResource("5_31oqd")
+volume_db = -4.0
+autoplay = true

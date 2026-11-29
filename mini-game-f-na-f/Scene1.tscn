@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://kooh6apk6y36"]
 
 [ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_acvur"]
-[ext_resource type="Script" uid="uid://c0ea847hx6kjj" path="res://scene_1.gd" id="1_j8b0s"]
 [ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://player.tscn" id="1_x3g6e"]
 [ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://walls.tscn" id="2_30lbi"]
 [ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://transition.tscn" id="3_acvur"]
 [ext_resource type="AudioStream" uid="uid://5hvet8kkc741" path="res://Sounds/rain_ambient.wav" id="5_ombsg"]
+[ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="6_j8b0s"]
+[ext_resource type="PackedScene" uid="uid://dkht70p5f1o32" path="res://water_drip.tscn" id="7_5xdti"]
+
+[sub_resource type="GDScript" id="GDScript_5xdti"]
+script/source = "extends Node2D
+
+func _process(delta: float) -> void:
+	if $RainAmbient.playing == false:
+		$RainAmbient.play()
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
 size = Vector2(257, 109)
@@ -23,7 +32,7 @@ size = Vector2(35.342693, 10.726208)
 size = Vector2(44.258186, 2.0882444)
 
 [node name="Node2D" type="Node2D" unique_id=1968007265]
-script = ExtResource("1_j8b0s")
+script = SubResource("GDScript_5xdti")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1621971221]
 position = Vector2(160, 120)
@@ -72,12 +81,14 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_5xdti")
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=211161567]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_acvur")
 region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1292746891]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_acvur")
 region_enabled = true
@@ -87,3 +98,11 @@ region_rect = Rect2(640, 0, 320, 240)
 stream = ExtResource("5_ombsg")
 volume_db = 4.0
 autoplay = true
+
+[node name="MainAmbience" type="AudioStreamPlayer" parent="." unique_id=108834348]
+stream = ExtResource("6_j8b0s")
+volume_db = -8.0
+autoplay = true
+
+[node name="WaterDrip" parent="." unique_id=419166468 instance=ExtResource("7_5xdti")]
+position = Vector2(91, 38)
