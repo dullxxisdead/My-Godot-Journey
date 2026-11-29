@@ -8,16 +8,11 @@
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="6_j8b0s"]
 [ext_resource type="PackedScene" uid="uid://dkht70p5f1o32" path="res://water_drip.tscn" id="7_5xdti"]
 
-[sub_resource type="GDScript" id="GDScript_5xdti"]
-script/source = "extends Node2D
-
-func _process(delta: float) -> void:
-	if $RainAmbient.playing == false:
-		$RainAmbient.play()
-"
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
 size = Vector2(257, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otot6"]
+size = Vector2(75, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_acvur"]
 size = Vector2(41, 10)
@@ -32,7 +27,6 @@ size = Vector2(35.342693, 10.726208)
 size = Vector2(44.258186, 2.0882444)
 
 [node name="Node2D" type="Node2D" unique_id=1968007265]
-script = SubResource("GDScript_5xdti")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1621971221]
 position = Vector2(160, 120)
@@ -42,6 +36,23 @@ region_rect = Rect2(0, 240, 320, 240)
 
 [node name="Player" parent="." unique_id=2027319904 instance=ExtResource("1_x3g6e")]
 position = Vector2(27, 167)
+
+[node name="ALLWaterDrips" type="Node2D" parent="." unique_id=1559725739]
+
+[node name="WaterDrip" parent="ALLWaterDrips" unique_id=419166468 instance=ExtResource("7_5xdti")]
+position = Vector2(154, 2)
+
+[node name="WaterDrip2" parent="ALLWaterDrips" unique_id=885767308 instance=ExtResource("7_5xdti")]
+position = Vector2(160, 3)
+
+[node name="WaterDrip3" parent="ALLWaterDrips" unique_id=901393234 instance=ExtResource("7_5xdti")]
+position = Vector2(144, 3)
+
+[node name="WaterDrip4" parent="ALLWaterDrips" unique_id=1611815201 instance=ExtResource("7_5xdti")]
+position = Vector2(225, 2)
+
+[node name="WaterDrip5" parent="ALLWaterDrips" unique_id=300149977 instance=ExtResource("7_5xdti")]
+position = Vector2(232, 2)
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("2_30lbi")]
 
@@ -57,6 +68,10 @@ position = Vector2(4, 6)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1515771508]
 position = Vector2(156.5, 50.5)
 shape = SubResource("RectangleShape2D_bttig")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=1567860411]
+position = Vector2(240.5, 108.5)
+shape = SubResource("RectangleShape2D_otot6")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=382465595]
 position = Vector2(56.5, 110)
@@ -88,7 +103,6 @@ region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1292746891]
-visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_acvur")
 region_enabled = true
@@ -103,6 +117,3 @@ autoplay = true
 stream = ExtResource("6_j8b0s")
 volume_db = -8.0
 autoplay = true
-
-[node name="WaterDrip" parent="." unique_id=419166468 instance=ExtResource("7_5xdti")]
-position = Vector2(91, 38)

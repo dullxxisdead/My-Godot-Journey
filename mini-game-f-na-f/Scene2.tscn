@@ -91,6 +91,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_o3qvt")
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=1896367842]
+visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_euetp")
 region_enabled = true
