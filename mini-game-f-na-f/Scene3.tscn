@@ -67,6 +67,12 @@ rotation = 1.7627826
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_tixgx")
 
+[node name="DoorRoom2" type="Sprite2D" parent="." unique_id=147434819]
+position = Vector2(241, 199)
+texture = ExtResource("1_761ha")
+region_enabled = true
+region_rect = Rect2(963, 85, 51, 78)
+
 [node name="Dim" type="Sprite2D" parent="." unique_id=1951911032]
 position = Vector2(160, 120)
 texture = ExtResource("1_761ha")
@@ -78,9 +84,3 @@ position = Vector2(160, 120)
 texture = ExtResource("1_761ha")
 region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
-
-[node name="DoorRoom2" type="Sprite2D" parent="." unique_id=147434819]
-position = Vector2(241, 199)
-texture = ExtResource("1_761ha")
-region_enabled = true
-region_rect = Rect2(963, 85, 51, 78)
