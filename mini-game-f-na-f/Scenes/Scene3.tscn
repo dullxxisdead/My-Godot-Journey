@@ -75,7 +75,6 @@ region_enabled = true
 region_rect = Rect2(963, 85, 51, 78)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1951911032]
-visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_761ha")
 region_enabled = true
