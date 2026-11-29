@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="MiniGameFNaF"
+config/name="Lost"
 run/main_scene="uid://kooh6apk6y36"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
