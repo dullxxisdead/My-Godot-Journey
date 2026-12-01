@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://5hvet8kkc741" path="res://Sounds/rain_ambient.wav" id="5_o3qvt"]
 [ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="7_krnfe"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="7_spcj7"]
+[ext_resource type="PackedScene" uid="uid://gxqd7kc3gw08" path="res://Scenes/key.tscn" id="8_pg17c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67rvi"]
 size = Vector2(257, 109)
@@ -96,6 +97,9 @@ region_rect = Rect2(1148, 88, 32, 80)
 
 [node name="Player" parent="YSort" unique_id=2027319904 instance=ExtResource("1_wbu0k")]
 position = Vector2(25, 193)
+
+[node name="Key" parent="." unique_id=1711985954 instance=ExtResource("8_pg17c")]
+position = Vector2(289, 144)
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("3_euetp")]
 
