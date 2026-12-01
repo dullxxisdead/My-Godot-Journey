@@ -7,7 +7,6 @@
 [ext_resource type="AudioStream" uid="uid://d20nsd3oi1fur" path="res://Sounds/footsteps_3.wav" id="5_gymyn"]
 [ext_resource type="AudioStream" uid="uid://3v2l4n0onc0r" path="res://Sounds/footsteps_4.wav" id="6_pu2lt"]
 [ext_resource type="AudioStream" uid="uid://cp0mcghv320t8" path="res://Sounds/footsteps_5.wav" id="7_ukyrk"]
-[ext_resource type="FontFile" uid="uid://dfa3hftm22xwh" path="res://Text/VMVKontrafakt-Regular.ttf" id="8_8erm5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
 atlas = ExtResource("2_8erm5")
@@ -54,9 +53,6 @@ stream_2/stream = ExtResource("5_gymyn")
 stream_3/stream = ExtResource("6_pu2lt")
 stream_4/stream = ExtResource("7_ukyrk")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
-size = Vector2(46, 73)
-
 [node name="Player" type="CharacterBody2D" unique_id=2027319904]
 script = ExtResource("1_3smsa")
 
@@ -71,19 +67,3 @@ shape = SubResource("RectangleShape2D_67rvi")
 [node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=2033266109]
 stream = SubResource("AudioStreamRandomizer_i3pqv")
 volume_db = -10.0
-
-[node name="Label" type="Label" parent="." unique_id=926973768]
-visible = false
-offset_left = -35.0
-offset_top = -58.0
-offset_right = 44.0
-offset_bottom = -53.0
-theme_override_fonts/font = ExtResource("8_8erm5")
-theme_override_font_sizes/font_size = 5
-text = "Нажми \"E\" чтобы взять"
-
-[node name="Area2D" type="Area2D" parent="." unique_id=113983939]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1977426913]
-position = Vector2(0, -15.5)
-shape = SubResource("RectangleShape2D_bttig")

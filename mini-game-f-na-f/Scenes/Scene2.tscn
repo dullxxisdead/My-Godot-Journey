@@ -1,73 +1,14 @@
 [gd_scene format=3 uid="uid://bh8yootglb07i"]
 
 [ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_euetp"]
-[ext_resource type="Script" uid="uid://hhgcxo3d2wa8" path="res://Scripts/character_body_2d.gd" id="2_f724b"]
+[ext_resource type="PackedScene" uid="uid://dddajwouufdgx" path="res://Scenes/player.tscn" id="1_wbu0k"]
 [ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="2_tpvgd"]
 [ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="3_euetp"]
-[ext_resource type="Texture2D" uid="uid://ciu27qqpap484" path="res://Sprites/andryusha.png" id="3_si8ci"]
-[ext_resource type="AudioStream" uid="uid://d05hcw4xreyft" path="res://Sounds/footsteps_1.wav" id="4_5hddm"]
-[ext_resource type="AudioStream" uid="uid://dy4cfcemrlvxj" path="res://Sounds/footsteps_2.wav" id="5_h5opw"]
 [ext_resource type="AudioStream" uid="uid://5hvet8kkc741" path="res://Sounds/rain_ambient.wav" id="5_o3qvt"]
-[ext_resource type="AudioStream" uid="uid://d20nsd3oi1fur" path="res://Sounds/footsteps_3.wav" id="6_2vspc"]
-[ext_resource type="AudioStream" uid="uid://3v2l4n0onc0r" path="res://Sounds/footsteps_4.wav" id="7_7bpr0"]
 [ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="7_krnfe"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="7_spcj7"]
-[ext_resource type="AudioStream" uid="uid://cp0mcghv320t8" path="res://Sounds/footsteps_5.wav" id="8_h44y2"]
-[ext_resource type="FontFile" uid="uid://dfa3hftm22xwh" path="res://Text/VMVKontrafakt-Regular.ttf" id="9_gwmjo"]
-[ext_resource type="Script" uid="uid://cgjang0bmcdih" path="res://Scripts/key.gd" id="10_si8ci"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
-atlas = ExtResource("3_si8ci")
-region = Rect2(0, 0, 30, 55)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
-atlas = ExtResource("3_si8ci")
-region = Rect2(30, 0, 30, 55)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sweqy"]
-atlas = ExtResource("3_si8ci")
-region = Rect2(60, 0, 30, 55)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_67rvi"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i3pqv")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hqtel")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sweqy")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 3.0
-}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67rvi"]
-size = Vector2(23, 8.5)
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_i3pqv"]
-streams_count = 5
-stream_0/stream = ExtResource("4_5hddm")
-stream_1/stream = ExtResource("5_h5opw")
-stream_2/stream = ExtResource("6_2vspc")
-stream_3/stream = ExtResource("7_7bpr0")
-stream_4/stream = ExtResource("8_h44y2")
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
-size = Vector2(46, 73)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2g7i4"]
-size = Vector2(22, 22)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ch47y"]
 size = Vector2(257, 109)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o3qvt"]
@@ -153,51 +94,8 @@ texture = ExtResource("1_euetp")
 region_enabled = true
 region_rect = Rect2(1148, 88, 32, 80)
 
-[node name="Player" type="CharacterBody2D" parent="YSort" unique_id=2027319904]
+[node name="Player" parent="YSort" unique_id=2027319904 instance=ExtResource("1_wbu0k")]
 position = Vector2(25, 193)
-script = ExtResource("2_f724b")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="YSort/Player" unique_id=694063017]
-position = Vector2(1, -24)
-sprite_frames = SubResource("SpriteFrames_67rvi")
-animation = &"walk"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Player" unique_id=977445140]
-shape = SubResource("RectangleShape2D_67rvi")
-
-[node name="Footsteps" type="AudioStreamPlayer" parent="YSort/Player" unique_id=2033266109]
-stream = SubResource("AudioStreamRandomizer_i3pqv")
-volume_db = -10.0
-
-[node name="Label" type="Label" parent="YSort/Player" unique_id=926973768]
-visible = false
-offset_left = -35.0
-offset_top = -58.0
-offset_right = 44.0
-offset_bottom = -53.0
-theme_override_fonts/font = ExtResource("9_gwmjo")
-theme_override_font_sizes/font_size = 5
-text = "Нажми \"E\" чтобы взять"
-
-[node name="Area2D" type="Area2D" parent="YSort/Player" unique_id=113983939]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Player/Area2D" unique_id=1977426913]
-position = Vector2(0, -15.5)
-shape = SubResource("RectangleShape2D_bttig")
-
-[node name="Key" type="Node2D" parent="." unique_id=1711985954]
-position = Vector2(288, 142)
-script = ExtResource("10_si8ci")
-
-[node name="Sprite2D" type="Sprite2D" parent="Key" unique_id=1267561722]
-texture = ExtResource("1_euetp")
-region_enabled = true
-region_rect = Rect2(1112, 175, 6, 11)
-
-[node name="KeyArea" type="Area2D" parent="Key" unique_id=1419367308]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Key/KeyArea" unique_id=815881738]
-shape = SubResource("RectangleShape2D_2g7i4")
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("3_euetp")]
 
@@ -217,7 +115,7 @@ spawn_pos = Vector2(293, 193)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1212117018]
 position = Vector2(160.5, 56.5)
-shape = SubResource("RectangleShape2D_ch47y")
+shape = SubResource("RectangleShape2D_67rvi")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1449430764]
 position = Vector2(28, 130)
@@ -280,6 +178,3 @@ autoplay = true
 stream = ExtResource("7_spcj7")
 volume_db = -8.0
 autoplay = true
-
-[connection signal="area_entered" from="YSort/Player/Area2D" to="YSort/Player" method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="YSort/Player/Area2D" to="YSort/Player" method="_on_area_2d_area_exited"]
