@@ -55,11 +55,3 @@ func footsteps_on_walking():
 			return
 	elif not velocity.x == 0 or not velocity.y == 0:
 		$Footsteps.play()
-
-
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	$Label.show()
-
-
-func _on_area_2d_area_exited(area: Area2D) -> void:
-	$Label.hide()
