@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="3_31oqd"]
 [ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="4_adqqd"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="5_31oqd"]
+[ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="6_8uswr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1n10"]
 size = Vector2(257, 109)
@@ -18,6 +19,56 @@ size = Vector2(46.186073, 2.398571)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w7bqo"]
 size = Vector2(46.186073, 2.398571)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4bnc"]
+atlas = ExtResource("6_8uswr")
+region = Rect2(0, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7ujg"]
+atlas = ExtResource("6_8uswr")
+region = Rect2(320, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rku1"]
+atlas = ExtResource("6_8uswr")
+region = Rect2(640, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxgy8"]
+atlas = ExtResource("6_8uswr")
+region = Rect2(960, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imwk5"]
+atlas = ExtResource("6_8uswr")
+region = Rect2(1280, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn1ci"]
+atlas = ExtResource("6_8uswr")
+region = Rect2(1600, 0, 320, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rn34e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4bnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7ujg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rku1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxgy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imwk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gn1ci")
+}],
+"loop": 1,
+"name": &"Shum",
+"speed": 24.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=1969450597]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2129809473]
@@ -27,7 +78,7 @@ region_enabled = true
 region_rect = Rect2(640, 240, 320, 240)
 
 [node name="Player" parent="." unique_id=2027319904 instance=ExtResource("2_y377s")]
-position = Vector2(240, 200)
+position = Vector2(240, 224)
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("3_31oqd")]
 
@@ -39,7 +90,7 @@ scene_number = "res://Scene4.tscn"
 [node name="Transition2" parent="." unique_id=1556495431 instance=ExtResource("4_adqqd")]
 position = Vector2(241, 239)
 rotation = 1.5707964
-spawn_pos = Vector2(250, 96)
+spawn_pos = Vector2(250, 126)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1832592130]
 
@@ -81,11 +132,17 @@ region_enabled = true
 region_rect = Rect2(640, 0, 320, 240)
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=1392155884]
-visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_761ha")
 region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
+
+[node name="Shum" type="AnimatedSprite2D" parent="." unique_id=608549906]
+modulate = Color(1, 1, 1, 0.28627452)
+position = Vector2(159, 120)
+sprite_frames = SubResource("SpriteFrames_rn34e")
+animation = &"Shum"
+autoplay = "Shum"
 
 [node name="MainAmbience" type="AudioStreamPlayer" parent="." unique_id=1643651474]
 stream = ExtResource("5_31oqd")

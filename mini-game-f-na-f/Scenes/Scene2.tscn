@@ -5,7 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="2_tpvgd"]
 [ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="3_euetp"]
 [ext_resource type="AudioStream" uid="uid://5hvet8kkc741" path="res://Sounds/rain_ambient.wav" id="5_o3qvt"]
+[ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="7_krnfe"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="7_spcj7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2g7i4"]
+size = Vector2(22, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67rvi"]
 size = Vector2(257, 109)
@@ -19,8 +23,61 @@ size = Vector2(100.94754, 2.398571)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spcj7"]
 size = Vector2(42.081932, 20.93546)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqrwg"]
+size = Vector2(23.020512, 9.233865)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6pjqj"]
 size = Vector2(46.186073, 2.398571)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4bnc"]
+atlas = ExtResource("7_krnfe")
+region = Rect2(0, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7ujg"]
+atlas = ExtResource("7_krnfe")
+region = Rect2(320, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rku1"]
+atlas = ExtResource("7_krnfe")
+region = Rect2(640, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxgy8"]
+atlas = ExtResource("7_krnfe")
+region = Rect2(960, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imwk5"]
+atlas = ExtResource("7_krnfe")
+region = Rect2(1280, 0, 320, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn1ci"]
+atlas = ExtResource("7_krnfe")
+region = Rect2(1600, 0, 320, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pg17c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g4bnc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o7ujg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rku1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxgy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imwk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gn1ci")
+}],
+"loop": 1,
+"name": &"Shum",
+"speed": 24.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=201830463]
 
@@ -41,7 +98,20 @@ region_enabled = true
 region_rect = Rect2(1148, 88, 32, 80)
 
 [node name="Player" parent="YSort" unique_id=2027319904 instance=ExtResource("1_wbu0k")]
-position = Vector2(28, 162)
+position = Vector2(25, 193)
+
+[node name="Key" type="Node2D" parent="." unique_id=1711985954]
+position = Vector2(288, 142)
+
+[node name="Sprite2D" type="Sprite2D" parent="Key" unique_id=1267561722]
+texture = ExtResource("1_euetp")
+region_enabled = true
+region_rect = Rect2(1112, 175, 6, 11)
+
+[node name="Area2D" type="Area2D" parent="Key" unique_id=1419367308]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Key/Area2D" unique_id=815881738]
+shape = SubResource("RectangleShape2D_2g7i4")
 
 [node name="Walls" parent="." unique_id=341506962 instance=ExtResource("3_euetp")]
 
@@ -49,12 +119,13 @@ position = Vector2(28, 162)
 position = Vector2(249, 104)
 rotation = -1.5707964
 scene_number = "res://Scenes/Scene3.tscn"
-spawn_pos = Vector2(240, 200)
+spawn_pos = Vector2(240, 224)
 
 [node name="Transition2" parent="." unique_id=870467028 instance=ExtResource("2_tpvgd")]
 position = Vector2(7.0000014, 173)
 rotation = 0.2617994
 scene_number = "res://Scenes/Scene1.tscn"
+spawn_pos = Vector2(293, 193)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=768509546]
 
@@ -74,11 +145,15 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_euetp")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=760826440]
-position = Vector2(293.734, 185.57169)
+position = Vector2(293.00003, 183)
 rotation = 1.3177236
 scale = Vector2(0.99999905, 0.99999905)
-skew = 0.2722714
 shape = SubResource("RectangleShape2D_spcj7")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=417475107]
+position = Vector2(299.48978, 201.38307)
+scale = Vector2(0.99999905, 0.99999905)
+shape = SubResource("RectangleShape2D_bqrwg")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1144079919]
 position = Vector2(316, 226.00003)
@@ -92,17 +167,23 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_o3qvt")
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=1896367842]
-visible = false
 position = Vector2(160, 120)
 texture = ExtResource("1_euetp")
 region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1819363373]
-position = Vector2(160, 120)
+position = Vector2(160, 122)
 texture = ExtResource("1_euetp")
 region_enabled = true
 region_rect = Rect2(640, 0, 320, 240)
+
+[node name="Shum" type="AnimatedSprite2D" parent="." unique_id=2016566559]
+modulate = Color(1, 1, 1, 0.28627452)
+position = Vector2(159, 120)
+sprite_frames = SubResource("SpriteFrames_pg17c")
+animation = &"Shum"
+autoplay = "Shum"
 
 [node name="RainAmbient" type="AudioStreamPlayer" parent="." unique_id=1954883597]
 stream = ExtResource("5_o3qvt")
@@ -113,3 +194,6 @@ autoplay = true
 stream = ExtResource("7_spcj7")
 volume_db = -8.0
 autoplay = true
+
+[connection signal="area_entered" from="Key/Area2D" to="YSort/Player" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Key/Area2D" to="YSort/Player" method="_on_area_2d_area_exited"]

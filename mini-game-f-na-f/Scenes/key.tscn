@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://gxqd7kc3gw08"]
+
+[ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="1_ut0wq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2g7i4"]
+size = Vector2(22, 22)
+
+[node name="Key" type="Node2D" unique_id=1711985954]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1267561722]
+texture = ExtResource("1_ut0wq")
+region_enabled = true
+region_rect = Rect2(1112, 175, 6, 11)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1419367308]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=815881738]
+shape = SubResource("RectangleShape2D_2g7i4")
