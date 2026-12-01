@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="7_krnfe"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="7_spcj7"]
 [ext_resource type="PackedScene" uid="uid://gxqd7kc3gw08" path="res://Scenes/key.tscn" id="8_pg17c"]
+[ext_resource type="PackedScene" uid="uid://b53xmm7nphgu0" path="res://Scenes/simple_inventory.tscn" id="9_os01q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67rvi"]
 size = Vector2(257, 109)
@@ -153,6 +154,8 @@ position = Vector2(5.000004, 221)
 rotation = 1.7627826
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_o3qvt")
+
+[node name="SimpleInventory" parent="." unique_id=556168697 instance=ExtResource("9_os01q")]
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=1896367842]
 position = Vector2(160, 120)

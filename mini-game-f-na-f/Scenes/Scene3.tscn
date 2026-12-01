@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://duvn5sr71q6ol" path="res://Scenes/walls.tscn" id="3_31oqd"]
 [ext_resource type="PackedScene" uid="uid://ysiko0f7upjf" path="res://Scenes/transition.tscn" id="4_adqqd"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="5_31oqd"]
+[ext_resource type="PackedScene" uid="uid://b53xmm7nphgu0" path="res://Scenes/simple_inventory.tscn" id="5_rn34e"]
 [ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="6_8uswr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t1n10"]
@@ -118,6 +119,8 @@ position = Vector2(5.000004, 221)
 rotation = 1.7627826
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_tixgx")
+
+[node name="SimpleInventory" parent="." unique_id=556168697 instance=ExtResource("5_rn34e")]
 
 [node name="DoorRoom2" type="Sprite2D" parent="." unique_id=147434819]
 position = Vector2(241, 199)

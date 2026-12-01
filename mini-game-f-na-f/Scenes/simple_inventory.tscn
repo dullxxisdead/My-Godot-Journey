@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b53xmm7nphgu0"]
+
+[ext_resource type="Script" uid="uid://cjyjdej2d7f7x" path="res://Scripts/simple_inventory.gd" id="1_l1maf"]
+[ext_resource type="Texture2D" uid="uid://bewhno6fqtswg" path="res://Sprites/Rooms.png" id="2_8sinw"]
+
+[node name="SimpleInventory" type="Node2D" unique_id=556168697]
+script = ExtResource("1_l1maf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1211775582]
+visible = false
+position = Vector2(305, 17)
+texture = ExtResource("2_8sinw")
+region_enabled = true
+region_rect = Rect2(1109, 196, 24, 24)

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dh54udssplogn" path="res://Sprites/WaterDrip.png" id="5_weq3x"]
 [ext_resource type="AudioStream" uid="uid://uiatwr330q2c" path="res://Sounds/mainambience.wav" id="6_j8b0s"]
 [ext_resource type="PackedScene" uid="uid://dkht70p5f1o32" path="res://Scenes/water_drip.tscn" id="7_5xdti"]
+[ext_resource type="PackedScene" uid="uid://b53xmm7nphgu0" path="res://Scenes/simple_inventory.tscn" id="8_g4bnc"]
 [ext_resource type="Texture2D" uid="uid://2alyail0ea82" path="res://Sprites/frames_shum.png" id="10_weq3x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
@@ -241,6 +242,8 @@ position = Vector2(287.99997, 124)
 rotation = 1.3840461
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_5xdti")
+
+[node name="SimpleInventory" parent="." unique_id=556168697 instance=ExtResource("8_g4bnc")]
 
 [node name="Rod" type="Sprite2D" parent="." unique_id=211161567]
 position = Vector2(160, 120)
