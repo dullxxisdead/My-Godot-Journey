@@ -6,7 +6,9 @@ extends CharacterBody2D
 
 @export var fixedspeed = 30
 
-var in_area = false
+var in_key_area = false
+
+var in_door_area = false
 
 func _ready() -> void:
 	$AnimatedSprite2D.flip_h = true
@@ -60,15 +62,27 @@ func footsteps_on_walking():
 		$Footsteps.play()
 
 func interaction():
-	if in_area == true and game_state.key1_on_player == false and Input.is_action_just_pressed("Action"):
+	if in_key_area == true and game_state.key1_on_player == false and Input.is_action_just_pressed("Action"):
 		game_state.key1_on_floor = false
 		game_state.key1_on_player = true
+		$Keys_grab.play()
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	$Label.show()
-	in_area = true
+		$LabelKey.show()
+		in_key_area = true
 
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
-	$Label.hide()
-	in_area = false
+	$LabelKey.hide()
+	in_key_area = false
+
+
+func _on_door_area_entered(area: Area2D) -> void:
+	print(area.name)
+	$LabelDoor.show()
+	in_door_area = true
+
+
+func _on_door_area_exited(area: Area2D) -> void:
+	$LabelDoor.hide()
+	in_door_area = false

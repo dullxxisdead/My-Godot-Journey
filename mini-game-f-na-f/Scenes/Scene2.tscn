@@ -10,6 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://gxqd7kc3gw08" path="res://Scenes/key.tscn" id="8_pg17c"]
 [ext_resource type="PackedScene" uid="uid://b53xmm7nphgu0" path="res://Scenes/simple_inventory.tscn" id="9_os01q"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ep6qi"]
+size = Vector2(44, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bttig"]
+size = Vector2(58, 31)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_67rvi"]
 size = Vector2(257, 109)
 
@@ -85,6 +91,33 @@ position = Vector2(160, 120)
 texture = ExtResource("1_euetp")
 region_enabled = true
 region_rect = Rect2(320, 240, 320, 240)
+
+[node name="Locker" type="Node2D" parent="." unique_id=684860971]
+
+[node name="Locked" type="Sprite2D" parent="Locker" unique_id=1859292233]
+position = Vector2(261, 86)
+texture = ExtResource("1_euetp")
+region_enabled = true
+region_rect = Rect2(1136, 177, 5, 5)
+
+[node name="Unocked" type="Sprite2D" parent="Locker" unique_id=72153629]
+position = Vector2(261, 88)
+texture = ExtResource("1_euetp")
+region_enabled = true
+region_rect = Rect2(1124, 177, 5, 8)
+
+[node name="BlockWall" type="StaticBody2D" parent="Locker" unique_id=1721625645]
+
+[node name="BlockWallCollision" type="CollisionShape2D" parent="Locker/BlockWall" unique_id=1398200342]
+position = Vector2(249, 103)
+shape = SubResource("RectangleShape2D_ep6qi")
+
+[node name="Area2D" type="Area2D" parent="Locker" unique_id=774353797]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Locker/Area2D" unique_id=990870570]
+position = Vector2(250, 76.5)
+shape = SubResource("RectangleShape2D_bttig")
 
 [node name="YSort" type="Node2D" parent="." unique_id=1972705444]
 y_sort_enabled = true
@@ -164,14 +197,14 @@ region_enabled = true
 region_rect = Rect2(320, 0, 320, 240)
 
 [node name="Dim" type="Sprite2D" parent="." unique_id=1819363373]
-position = Vector2(160, 122)
+position = Vector2(160, 120)
 texture = ExtResource("1_euetp")
 region_enabled = true
 region_rect = Rect2(640, 0, 320, 240)
 
 [node name="Shum" type="AnimatedSprite2D" parent="." unique_id=2016566559]
 modulate = Color(1, 1, 1, 0.28627452)
-position = Vector2(159, 120)
+position = Vector2(160, 120)
 sprite_frames = SubResource("SpriteFrames_pg17c")
 animation = &"Shum"
 autoplay = "Shum"
@@ -185,3 +218,6 @@ autoplay = true
 stream = ExtResource("7_spcj7")
 volume_db = -8.0
 autoplay = true
+
+[connection signal="area_entered" from="Locker/Area2D" to="YSort/Player" method="_on_door_area_entered"]
+[connection signal="area_exited" from="Locker/Area2D" to="YSort/Player" method="_on_door_area_exited"]
