@@ -281,5 +281,5 @@ stream = ExtResource("7_spcj7")
 volume_db = -8.0
 autoplay = true
 
-[connection signal="area_entered" from="YSort/Player/Area2D" to="Key" method="_on_area_2d_area_entered"]
-[connection signal="area_exited" from="YSort/Player/Area2D" to="Key" method="_on_area_2d_area_exited"]
+[connection signal="area_entered" from="YSort/Player/Area2D" to="YSort/Player" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="YSort/Player/Area2D" to="YSort/Player" method="_on_area_2d_area_exited"]

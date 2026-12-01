@@ -55,3 +55,15 @@ func footsteps_on_walking():
 			return
 	elif not velocity.x == 0 or not velocity.y == 0:
 		$Footsteps.play()
+
+
+func _on_area_2d_area_entered(Key) -> void:
+	$Label.show()
+	if Input.is_action_just_pressed("Action"):
+		print("Взял ключ!")
+		game_state.key1_on_floor = false
+		game_state.key1_on_player = true
+
+
+func _on_area_2d_area_exited(KeyArea) -> void:
+	$Label.hide()
