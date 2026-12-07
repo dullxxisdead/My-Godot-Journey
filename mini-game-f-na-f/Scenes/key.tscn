@@ -16,6 +16,7 @@ region_rect = Rect2(1112, 175, 6, 11)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1419367308]
 collision_layer = 2
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=815881738]
 shape = SubResource("RectangleShape2D_2g7i4")

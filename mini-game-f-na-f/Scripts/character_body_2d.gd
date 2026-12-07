@@ -17,6 +17,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	footsteps_on_walking()
 	interaction()
+	
+	if in_door_area == true and game_state.key1_on_player == true and Input.is_action_just_pressed("Action"):
+		game_state.door1_opened = true
+		print("Дверь открыта")
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("Run"):
@@ -54,6 +58,9 @@ func _physics_process(delta: float) -> void:
 	
 	velocity = velocity.normalized() * speed
 	move_and_slide()
+	
+	if game_state.door1_opened == true:
+		$LabelDoor.hide()
 
 func footsteps_on_walking():
 	if $Footsteps.playing == true:
@@ -79,10 +86,15 @@ func _on_area_2d_area_exited(area: Area2D) -> void:
 
 func _on_door_area_entered(area: Area2D) -> void:
 	print(area.name)
-	$LabelDoor.show()
 	in_door_area = true
+	if game_state.key1_on_player == true:
+		$LabelDoor.show()
+	
+	if game_state.door1_opened == false and not game_state.key1_on_player == true:
+		$LabelLockedDoor.show()
 
 
 func _on_door_area_exited(area: Area2D) -> void:
 	$LabelDoor.hide()
+	$LabelLockedDoor.hide()
 	in_door_area = false
